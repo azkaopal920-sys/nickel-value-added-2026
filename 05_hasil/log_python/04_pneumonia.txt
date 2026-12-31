@@ -1,0 +1,47 @@
+
+Kasus per 1.000 balita
+ tahun           2019  2020  2021  2022  2023  2024  2025
+kabupaten                                               
+Morowali         8.4  13.7  35.2  30.3  40.3  64.1  54.0
+Morowali Utara   2.8   4.7   3.3   6.0  40.5  16.9   9.5
+Parigi Moutong  26.7  16.9  15.1  12.5  18.4  17.3  17.0
+Tolitoli        25.2  29.3  33.8  29.7  20.8  21.0  30.5
+
+Tanpa kasus berat, per 1.000 balita
+ tahun           2019  2020  2021  2022  2023  2024  2025
+kabupaten                                               
+Morowali         8.1  13.5  34.1  30.0  24.8  54.4  32.1
+Morowali Utara   2.3   4.7   3.3   5.7  40.4  16.4   9.3
+Parigi Moutong  26.1  16.8  14.7  12.2  17.5  16.7  16.5
+Tolitoli        25.1  28.9  33.7  29.7  20.7  20.7  30.0
+
+Jumlah kasus
+ tahun           2019  2020  2021  2022  2023  2024  2025
+kabupaten                                               
+Morowali         105   169   332   384   679  1020  1150
+Morowali Utara    37    57    33    73   444   234   101
+Parigi Moutong  1346   788   577   628   685   866   701
+Tolitoli         583   661   584   671   457   498   609
+
+Kasus berat
+ tahun           2019  2020  2021  2022  2023  2024  2025
+kabupaten                                               
+Morowali           4     3    10     4   261   154   466
+Morowali Utara     7     0     0     4     1     6     2
+Parigi Moutong    30     7    16    15    34    29    21
+Tolitoli           3     9     2     0     1     8    10
+
+Jumlah balita
+ tahun            2019   2020   2021   2022   2023   2024   2025
+kabupaten                                                      
+Morowali        12466  12338   9442  12653  16838  15909  21292
+Morowali Utara  13225  12032  10066  12079  10974  13868  10621
+Parigi Moutong  50469  46588  38143  50439  37287  50058  41321
+Tolitoli        23134  22587  17286  22587  22014  23684  19994
+
+Uji: jumlah kasus 2025 dibanding 2019, tanpa memakai jumlah balita (kali)
+ kabupaten
+Morowali          11.0
+Morowali Utara     2.7
+Parigi Moutong     0.5
+Tolitoli           1.0

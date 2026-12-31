@@ -1,0 +1,2 @@
+   (14, 'kenaikannya 12 sampai 15 persen', '12 = 11.838; 15 = 14.457', 'PERIKSA')
+86 potongan naskah, 129 angka. Perlu diperiksa: 1

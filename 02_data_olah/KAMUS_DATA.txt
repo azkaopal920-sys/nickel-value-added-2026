@@ -1,0 +1,43 @@
+KAMUS DATA
+Tujuh kabupaten: Halmahera Tengah, Morowali, Halmahera Selatan, Morowali Utara, Konawe (smelter = 1)
+                 Parigi Moutong, Tolitoli (smelter = 0, pembanding)
+
+data_nikel.csv   49 baris = 7 kabupaten x 7 tahun (2019-2025). Data utama kajian.
+   kabupaten, smelter, tahun
+   pdrb_adhb           PDRB harga berlaku, Rp miliar
+   pdrb_adhk           PDRB harga konstan 2010, Rp miliar
+   krt_adhb            Konsumsi rumah tangga harga berlaku, Rp miliar. Di naskah disebut "belanja warga"
+   krt_adhk            Konsumsi rumah tangga harga konstan 2010, Rp miliar
+   penduduk_ribu       Penduduk, ribu jiwa. Konawe 2019-2020 kosong
+   pendapatan_daerah   Seluruh pendapatan daerah dalam APBD, Rp miliar. Di naskah disebut "kas daerah"
+   sumber_pdrb         Edisi publikasi BPS yang dipakai
+   catatan_pendapatan  Tanda dari DJPK, misalnya terindikasi anomali
+
+komponen_nikel.csv   14 baris = 7 kabupaten, tahun 2021 dan 2025
+   investasi_adhb      Pembentukan modal tetap bruto, Rp miliar
+   net_ekspor_adhb     Ekspor dikurangi impor, termasuk antardaerah, Rp miliar. Minus berarti lebih banyak membeli
+
+ipm_pengeluaran_nikel.csv   56 baris = 7 kabupaten x 8 tahun (2019-2026)
+   pengeluaran_ribu    Pengeluaran riil per orang per tahun yang disesuaikan, metode baru, ribu rupiah
+
+kas_daerah.csv   37 baris
+   status              Desember, Audited, atau Perda: status angka di portal DJPK
+   anggaran, pendapatan, pad, tkdd   Rp miliar. pad = pendapatan asli daerah, tkdd = transfer dari pusat
+   tautan              Halaman DJPK untuk baris itu
+
+dbh_minerba.csv   7 baris
+   iuran_2021, royalti_2021, iuran_2025, royalti_2025   Dana bagi hasil minerba, Rp miliar
+
+pneumonia_2019_2025.csv   28 baris = 4 kabupaten Sulawesi Tengah x 7 tahun
+   balita              Jumlah balita
+   kasus               Penderita pneumonia balita yang ditemukan, termasuk kasus berat
+   kasus_berat         Pneumonia berat, laki-laki ditambah perempuan
+   halaman_pdf         Nomor halaman berkas PDF Profil Kesehatan (bukan nomor cetak)
+
+rekonsiliasi_nikel.csv   Selisih PDRB untuk tahun yang sama di dua edisi BPS
+batas_kabupaten.json     Batas wilayah yang sudah disederhanakan untuk peta. Kunci "_" berisi daratan lain
+
+DATA YANG SENGAJA KOSONG
+- Kas daerah 2019-2020 hanya Morowali, karena perbandingan kas memakai 2021 dan 2025.
+- Tolitoli 2022 kosong: DJPK hanya memuat realisasi sampai November.
+- DBH hanya 2021 dan 2025.

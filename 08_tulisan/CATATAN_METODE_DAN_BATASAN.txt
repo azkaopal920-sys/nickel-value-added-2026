@@ -1,0 +1,27 @@
+METODE
+Bagian warga = 100 x (belanja rumah tangga 2025 - 2021) / (PDRB 2025 - 2021), keduanya harga berlaku.
+Contoh Morowali: 100 x (8.668 - 5.706) / (188.862 - 98.917) = 100 x 2.962 / 89.945 = Rp3,3
+
+Harga berlaku dipakai untuk Rp100, karena komponen PDRB harga konstan tidak selalu bisa dijumlahkan.
+Harga konstan dipakai untuk pertumbuhan dan belanja per orang, karena kenaikan harga harus dikeluarkan dulu.
+Harga belanja (Gambar 22) = belanja harga berlaku dibagi belanja harga konstan, 2021 = 100.
+Kenaikan per tahun = (nilai akhir / nilai awal)^(1/4) - 1.
+Rata-rata kelompok adalah rata-rata sederhana antarkabupaten, bukan dibobot penduduk.
+
+UJI KETAHANAN
+Lima periode: 2021-2025 (utama), 2019-2025, 2020-2025, 2021-2024, 2022-2025.
+Smelter selalu di bawah Rp20, pembanding selalu di atas Rp50.
+Belanja per orang dicek dengan sumber kedua, yaitu survei BPS (Susenas).
+
+KEPUTUSAN DATA
+- Untuk tahun yang ada di dua edisi BPS, dipakai edisi terbaru. Selisihnya di 02_data_olah/rekonsiliasi_nikel.csv.
+- PDRB Morowali 2019 direvisi besar oleh BPS: edisi 2015-2019 menulis Rp24,3 triliun, edisi 2018-2022 Rp45,3 triliun.
+  Kajian memakai edisi 2018-2022. Hitungan utama 2021-2025 tidak terpengaruh.
+- Penduduk 2019 dan 2020 tidak sebanding karena penyesuaian Sensus 2020. Ukuran per orang hanya dibaca dari 2021.
+
+YANG TIDAK BISA DIKLAIM
+- Hilirisasi menyebabkan warga miskin atau sejahtera. Ini perbandingan pola, bukan uji sebab-akibat.
+- Sisa Rp96,7 di Morowali bocor atau dibawa pergi. PDRB mencatat jenis penggunaannya, bukan siapa penerimanya.
+- Smelter menyebabkan pneumonia. Pada 2024-2025 hanya Palu dan Morowali yang memasukkan laporan RS dan klinik swasta.
+- Hasilnya mewakili semua daerah smelter. Pembandingnya hanya dua, dan data 2025 sangat sementara.
+- Belanja per orang yang tepat di kawasan industri. Pekerja pendatang yang belum tercatat bisa membuatnya terlalu tinggi.

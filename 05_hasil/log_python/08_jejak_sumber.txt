@@ -1,0 +1,21 @@
+PDRB dan belanja, 49 baris: {'ditemukan': 32, 'tanpa PDF': 17}
+   Morowali Utara 2019 tanpa PDF | edisi 2019-2023 dibaca dari situs BPS
+   Morowali Utara 2020 tanpa PDF | edisi 2019-2023 dibaca dari situs BPS
+   Morowali Utara 2021 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Morowali Utara 2022 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Morowali Utara 2023 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Morowali Utara 2024 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Morowali Utara 2025 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Konawe 2019 tanpa PDF | edisi 2017-2021 dibaca dari situs BPS
+   Konawe 2020 tanpa PDF | edisi 2017-2021 dibaca dari situs BPS
+   Konawe 2021 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Konawe 2022 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Konawe 2023 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Konawe 2024 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Konawe 2025 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Halmahera Selatan 2020 tanpa PDF | edisi 2018-2022 dibaca dari situs BPS
+   Tolitoli 2025 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+   Parigi Moutong 2025 tanpa PDF | edisi 2021-2025 dibaca dari situs BPS
+Pneumonia, 28 baris: balita, kasus, dan kasus berat cocok dengan barisnya di PDF: 28
+Survei BPS, 56 angka dibandingkan dengan Excel aslinya. Berbeda: 0
+Investasi dan ekspor neto: 12 angka ditemukan di PDF, 16 angka dibaca dari situs BPS

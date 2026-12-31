@@ -1,0 +1,6 @@
+pandas
+matplotlib
+fonttools
+resvg-py
+openpyxl
+pypdfium2

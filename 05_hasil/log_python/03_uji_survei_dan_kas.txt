@@ -1,0 +1,48 @@
+Kenaikan per tahun, persen
+                            PDRB_2125  IPM_2125  IPM_1925  IPM_2225  IPM_2126
+smelter kabupaten                                                           
+0       Parigi Moutong          3.65      3.71      2.11      3.61      4.02
+        Tolitoli                3.88      3.99      2.20      4.30      4.36
+1       Halmahera Selatan       2.67      4.49      2.60      4.42      4.11
+        Halmahera Tengah        2.17      4.12      2.11      4.46      4.11
+        Konawe                  3.37      3.75      2.40      3.69      3.82
+        Morowali                4.72      3.24      1.77      3.52      3.64
+        Morowali Utara          3.75      3.64      2.00      3.54      3.71 
+
+Rata-rata kelompok (1 = smelter)
+          PDRB_2125  IPM_2125  IPM_1925  IPM_2225  IPM_2126
+smelter                                                   
+0             3.76      3.85      2.15      3.96      4.19
+1             3.34      3.85      2.18      3.93      3.88
+
+Pendapatan daerah, Rp miliar
+ tahun                         2021     2022     2023     2024     2025
+smelter kabupaten                                                     
+0       Parigi Moutong     1557.98  1601.37  1661.84  1825.83  1720.10
+        Tolitoli           1146.37      NaN  1080.28  1274.20  1129.10
+1       Halmahera Selatan  1579.96  1636.15  1751.19  2094.75  2041.44
+        Halmahera Tengah    959.15  1115.34  1547.60  2016.64  2090.53
+        Konawe             1418.86  1490.00  1608.56  1842.64  1875.91
+        Morowali           1533.67  1617.05  1911.17  2966.37  2762.35
+        Morowali Utara     1085.56  1130.86  1140.01  1613.84  1449.47
+
+                            naik_2125_%  per100_2125  per100_2124  thd_PDRB_2021_%  thd_PDRB_2025_%
+smelter kabupaten                                                                                 
+0       Parigi Moutong            10.4          2.3          5.3              8.4              6.7
+        Tolitoli                  -1.5         -0.6          5.9             12.9              9.5
+1       Halmahera Selatan         29.2          2.3          4.6             14.5              6.6
+        Halmahera Tengah         118.0          2.5          4.6              9.9              3.8
+        Konawe                    32.2          3.6          4.6             12.3              7.8
+        Morowali                  80.1          1.4          1.9              1.6              1.5
+        Morowali Utara            33.5          1.5          3.1              8.3              3.8
+
+DBH minerba
+                    dbh_2021  dbh_2025  kali  persen_pdrb  persen_kas
+kabupaten                                                           
+Halmahera Tengah     126.19    680.11  5.39         1.24       32.53
+Morowali             239.04    355.82  1.49         0.19       12.88
+Halmahera Selatan    114.50    412.89  3.61         1.34       20.23
+Morowali Utara        56.45    260.67  4.62         0.69       17.98
+Konawe                49.78    228.79  4.60         0.95       12.20
+Parigi Moutong        24.18     28.01  1.16         0.11        1.63
+Tolitoli              23.92     24.99  1.04         0.21        2.21

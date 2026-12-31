@@ -1,0 +1,910 @@
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  log file\Kajian_Nikel_Azka Azfalah Nauval.log
+  log type:  text
+ opened on:  31 Dec 2026, 15:45:17
+
+. 
+. * Pembanding otomatis: hasil Stata dicek dengan hasil Python
+. capture program drop cek
+
+. program define cek
+  1.     args nama hasil target tol
+  2.     if abs((`hasil') - (`target')) <= `tol' {
+  3.         display as result "COCOK | `nama' | Stata = " %9.3f (`hasil') " | Python = " %9.3f (`target')
+  4.     }
+  5.     else {
+  6.         display as error  "BEDA  | `nama' | Stata = " %9.3f (`hasil') " | Python = " %9.3f (`target')
+  7.     }
+  8. end
+
+. 
+. * Cek satu kabupaten: ceknilai variabel "kabupaten" angka_python
+. capture program drop ceknilai
+
+. program define ceknilai
+  1.     args v kab target
+  2.     quietly summarize `v' if kabupaten == "`kab'", meanonly
+  3.     cek "`v', `kab'" `=r(mean)' `target' 0.01
+  4. end
+
+. 
+. label drop _all
+
+. global o "$output\Kajian_Nikel"
+
+. 
+. ***********************************************************************
+. * 1. MENYIAPKAN DATA
+. ***********************************************************************
+. * 1a. PDRB, belanja warga, penduduk, pendapatan daerah (7 kabupaten, 2019-2025)
+. import delimited "$data\data_nikel.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-9)
+(11 vars, 49 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. label variable pdrb_adhb         "PDRB harga berlaku (Rp miliar)"
+
+. label variable pdrb_adhk         "PDRB harga konstan 2010 (Rp miliar)"
+
+. label variable krt_adhb          "Belanja rumah tangga harga berlaku (Rp miliar)"
+
+. label variable krt_adhk          "Belanja rumah tangga harga konstan 2010 (Rp miliar)"
+
+. label variable penduduk_ribu     "Penduduk (ribu jiwa)"
+
+. label variable pendapatan_daerah "Pendapatan daerah (Rp miliar)"
+
+. describe
+
+Contains data
+ Observations:            49                  
+    Variables:            11                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+kabupaten       str17   %17s                  
+smelter         byte    %10.0g     kel        
+tahun           int     %8.0g                 
+pdrb_adhb       double  %10.0g                PDRB harga berlaku (Rp miliar)
+pdrb_adhk       double  %10.0g                PDRB harga konstan 2010 (Rp miliar)
+krt_adhb        double  %10.0g                Belanja rumah tangga harga berlaku (Rp miliar)
+krt_adhk        double  %10.0g                Belanja rumah tangga harga konstan 2010 (Rp miliar)
+penduduk_ribu   double  %10.0g                Penduduk (ribu jiwa)
+pendapatan_da~h double  %10.0g                Pendapatan daerah (Rp miliar)
+sumber_pdrb     str30   %30s                  
+catatan_penda~n str67   %67s                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. summarize pdrb_adhb pdrb_adhk krt_adhb krt_adhk penduduk_ribu pendapatan_daerah
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+   pdrb_adhb |         49    32903.98    43850.16    2416.99     188862
+   pdrb_adhk |         49    19039.13    24153.93    1518.91     109491
+    krt_adhb |         49    6018.966    3422.782     800.03   15407.99
+    krt_adhk |         49    3614.069    1960.422     541.79     8436.6
+penduduk_r~u |         47    220.7782    122.2585     55.728    490.915
+-------------+---------------------------------------------------------
+pendapatan~h |         36    1603.731    444.1036     959.15    2966.37
+
+. isid kabupaten tahun
+
+. gen double porsi_krt   = 100*krt_adhb/pdrb_adhb
+
+. gen double belanja_org = krt_adhk/penduduk_ribu
+(2 missing values generated)
+
+. label variable porsi_krt   "Belanja rumah tangga, persen PDRB"
+
+. label variable belanja_org "Belanja riil per orang (Rp juta, harga 2010)"
+
+. format porsi_krt %5.1f
+
+. encode kabupaten, gen(kab)
+
+. tabulate kab tahun, summarize(porsi_krt) means
+
+                Means of Belanja rumah tangga, persen PDRB
+
+           |                       tahun
+       kab |      2019       2020       2021       2022       2023 |     Total
+-----------+-------------------------------------------------------+----------
+ Halmahera |      47.1       39.8       34.1       28.0       23.7 |      29.9
+ Halmahera |      33.1       24.7        9.3        4.6        3.8 |      11.6
+    Konawe |      58.5       54.6       50.5       43.9       37.8 |      45.0
+  Morowali |      10.8        8.4        5.8        4.4        4.4 |       6.1
+ Morowali  |      43.7       42.9       39.0       27.9       23.7 |      31.4
+ Parigi Mo |      62.1       63.0       61.9       60.3       61.4 |      61.4
+  Tolitoli |      55.1       55.6       54.7       54.6       56.0 |      55.5
+-----------+-------------------------------------------------------+----------
+     Total |      44.4       41.3       36.5       31.9       30.1 |      34.4
+
+           |        tahun
+       kab |      2024       2025 |     Total
+-----------+----------------------+----------
+ Halmahera |      20.7       16.1 |      29.9
+ Halmahera |       3.6        2.3 |      11.6
+    Konawe |      36.1       33.5 |      45.0
+  Morowali |       4.6        4.6 |       6.1
+ Morowali  |      22.6       19.8 |      31.4
+ Parigi Mo |      60.6       60.4 |      61.4
+  Tolitoli |      56.1       56.7 |      55.5
+-----------+----------------------+----------
+     Total |      29.2       27.6 |      34.4
+
+. save "$o\panel_nikel.dta", replace
+(file output\Kajian_Nikel\panel_nikel.dta not found)
+file output\Kajian_Nikel\panel_nikel.dta saved
+
+. 
+. * 1b. Komponen PDRB
+. import delimited "$data\komponen_nikel.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(7 vars, 14 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. save "$o\komponen.dta", replace
+(file output\Kajian_Nikel\komponen.dta not found)
+file output\Kajian_Nikel\komponen.dta saved
+
+. 
+. * 1c. Pengeluaran per kapita dari survei BPS
+. import delimited "$data\ipm_pengeluaran_nikel.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(4 vars, 56 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. save "$o\survei.dta", replace
+(file output\Kajian_Nikel\survei.dta not found)
+file output\Kajian_Nikel\survei.dta saved
+
+. 
+. * 1d. Kas daerah dan dana bagi hasil minerba (DJPK)
+. import delimited "$data\kas_daerah.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(10 vars, 37 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. save "$o\kas_daerah.dta", replace
+(file output\Kajian_Nikel\kas_daerah.dta not found)
+file output\Kajian_Nikel\kas_daerah.dta saved
+
+. import delimited "$data\dbh_minerba.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(6 vars, 7 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. save "$o\dbh_minerba.dta", replace
+(file output\Kajian_Nikel\dbh_minerba.dta not found)
+file output\Kajian_Nikel\dbh_minerba.dta saved
+
+. 
+. * 1e. Pneumonia balita (Dinkes Sulawesi Tengah)
+. import delimited "$data\pneumonia_2019_2025.csv", clear varnames(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 28 obs)
+
+. label define kel 0 "Pembanding" 1 "Smelter", replace
+
+. label values smelter kel
+
+. save "$o\pneumonia.dta", replace
+(file output\Kajian_Nikel\pneumonia.dta not found)
+file output\Kajian_Nikel\pneumonia.dta saved
+
+. 
+. ***********************************************************************
+. * 2. HASIL UTAMA: tambahan Rp100 ekonomi menjadi apa, 2021-2025
+. ***********************************************************************
+. use "$o\panel_nikel.dta", clear
+
+. keep if inlist(tahun, 2021, 2025)
+(35 observations deleted)
+
+. sort kabupaten tahun
+
+. foreach v in pdrb_adhb krt_adhb pendapatan_daerah {
+  2.     by kabupaten: gen double d_`v' = `v'[2] - `v'[1]
+  3. }
+
+. by kabupaten: gen double pdrb_riil_naik = 100*(pdrb_adhk[2]/pdrb_adhk[1] - 1)
+
+. by kabupaten: gen double org_per_tahun  = 100*((belanja_org[2]/belanja_org[1])^(1/4) - 1)
+
+. gen double per100_belanja = 100*d_krt_adhb/d_pdrb_adhb
+
+. gen double per100_kas     = 100*d_pendapatan_daerah/d_pdrb_adhb
+
+. by kabupaten: keep if _n == 2
+(7 observations deleted)
+
+. label variable pdrb_riil_naik "PDRB riil naik (%)"
+
+. label variable per100_belanja "Belanja warga per tambahan Rp100"
+
+. label variable per100_kas     "Kas daerah per tambahan Rp100"
+
+. label variable org_per_tahun  "Belanja riil per orang, naik per tahun (%)"
+
+. 
+. gsort -smelter per100_belanja
+
+. format pdrb_riil_naik per100_belanja per100_kas org_per_tahun %6.1f
+
+. list kabupaten smelter pdrb_riil_naik per100_belanja per100_kas org_per_tahun, noobs sepby(smelter) abbreviate(16)
+
+  +-----------------------------------------------------------------------------------------------+
+  |         kabupaten      smelter   pdrb_riil_naik   per100_belanja   per100_kas   org_per_tahun |
+  |-----------------------------------------------------------------------------------------------|
+  |  Halmahera Tengah      Smelter            463.8              0.8          2.5             2.2 |
+  |          Morowali      Smelter             99.1              3.3          1.4             4.7 |
+  | Halmahera Selatan      Smelter            177.3              6.3          2.3             2.7 |
+  |    Morowali Utara      Smelter            129.5              9.6          1.5             3.8 |
+  |            Konawe      Smelter             77.5             17.8          3.6             3.4 |
+  |-----------------------------------------------------------------------------------------------|
+  |    Parigi Moutong   Pembanding             15.6             56.5          2.3             3.7 |
+  |          Tolitoli   Pembanding             15.1             62.6         -0.6             3.9 |
+  +-----------------------------------------------------------------------------------------------+
+
+. tabstat org_per_tahun, by(smelter) statistics(mean) format(%5.2f) nototal
+
+Summary for variables: org_per_tahun
+Group variable: smelter 
+
+   smelter |      Mean
+-----------+----------
+Pembanding |      3.76
+   Smelter |      3.34
+----------------------
+
+. 
+. ceknilai per100_belanja "Halmahera Tengah"  0.845
+COCOK | per100_belanja, Halmahera Tengah | Stata =     0.845 | Python =     0.845
+
+. ceknilai per100_belanja "Morowali"          3.293
+COCOK | per100_belanja, Morowali | Stata =     3.293 | Python =     3.293
+
+. ceknilai per100_belanja "Halmahera Selatan" 6.257
+COCOK | per100_belanja, Halmahera Selatan | Stata =     6.257 | Python =     6.257
+
+. ceknilai per100_belanja "Morowali Utara"    9.577
+COCOK | per100_belanja, Morowali Utara | Stata =     9.577 | Python =     9.577
+
+. ceknilai per100_belanja "Konawe"            17.820
+COCOK | per100_belanja, Konawe | Stata =    17.820 | Python =    17.820
+
+. ceknilai per100_belanja "Parigi Moutong"    56.525
+COCOK | per100_belanja, Parigi Moutong | Stata =    56.525 | Python =    56.525
+
+. ceknilai per100_belanja "Tolitoli"          62.568
+COCOK | per100_belanja, Tolitoli | Stata =    62.568 | Python =    62.568
+
+. export delimited kabupaten smelter pdrb_riil_naik per100_belanja per100_kas org_per_tahun using "$o\02_hasil_utama.csv", replace
+(file output\Kajian_Nikel\02_hasil_utama.csv not found)
+file output\Kajian_Nikel\02_hasil_utama.csv saved
+
+. 
+. * Grafik
+. gsort -per100_belanja
+
+. gen urut = _n
+
+. forvalues i = 1/7 {
+  2.     local nama = kabupaten[`i']
+  3.     label define urutan `i' "`nama'", modify
+  4. }
+
+. label values urut urutan
+
+. gen str12 teks = string(per100_belanja, "%5.1f")
+
+. twoway (bar per100_belanja urut if smelter==1, horizontal barwidth(.65) color("194 65 12")) ///
+>        (bar per100_belanja urut if smelter==0, horizontal barwidth(.65) color("154 163 174")) ///
+>        (scatter urut per100_belanja, msymbol(none) mlabel(teks) mlabposition(3) mlabcolor(black)), ///
+>        ylabel(1/7, valuelabel angle(0) nogrid) ytitle("") xlabel(none) xscale(range(0 72)) ///
+>        xtitle("Belanja warga dari tiap tambahan Rp100 ekonomi") ///
+>        legend(order(1 "Daerah smelter" 2 "Pembanding") rows(1) position(6)) ///
+>        graphregion(color(white)) plotregion(color(white))
+
+. graph export "$o\02_hasil_utama.png", replace width(1800)
+(file output\Kajian_Nikel\02_hasil_utama.png not found)
+file output\Kajian_Nikel\02_hasil_utama.png saved as PNG format
+
+. 
+. ***********************************************************************
+. * 3. UJI KETAHANAN: tahun awal dan akhir diganti
+. ***********************************************************************
+. tempfile semua
+
+. local ada = 0
+
+. foreach p in "2021 2025" "2019 2025" "2020 2025" "2021 2024" "2022 2025" {
+  2.     local awal  : word 1 of `p'
+  3.     local akhir : word 2 of `p'
+  4.     use "$o\panel_nikel.dta", clear
+  5.     keep if inlist(tahun, `awal', `akhir')
+  6.     sort kabupaten tahun
+  7.     by kabupaten: gen double per100 = 100*(krt_adhb[2]-krt_adhb[1])/(pdrb_adhb[2]-pdrb_adhb[1])
+  8.     by kabupaten: gen double org    = 100*((belanja_org[2]/belanja_org[1])^(1/(`akhir'-`awal')) - 1)
+  9.     by kabupaten: keep if _n == 2
+ 10.     * Penduduk 2019 tidak sebanding, jadi ukuran per orang dari 2019 dikosongkan
+.     if `awal' == 2019 replace org = .
+ 11.     gen str5 periode = "_" + substr("`awal'",3,2) + substr("`akhir'",3,2)
+ 12.     keep kabupaten smelter periode per100 org
+ 13.     if `ada' append using "`semua'"
+ 14.     save "`semua'", replace
+ 15.     local ada = 1
+ 16. }
+(35 observations deleted)
+(7 observations deleted)
+(file ST_6a08_000001.tmp not found)
+file ST_6a08_000001.tmp saved as .dta format
+(35 observations deleted)
+(2 missing values generated)
+(7 observations deleted)
+(6 real changes made, 6 to missing)
+(label kel already defined)
+file ST_6a08_000001.tmp saved as .dta format
+(35 observations deleted)
+(2 missing values generated)
+(7 observations deleted)
+(label kel already defined)
+file ST_6a08_000001.tmp saved as .dta format
+(35 observations deleted)
+(7 observations deleted)
+(label kel already defined)
+file ST_6a08_000001.tmp saved as .dta format
+(35 observations deleted)
+(7 observations deleted)
+(label kel already defined)
+file ST_6a08_000001.tmp saved as .dta format
+
+. reshape wide per100 org, i(kabupaten) j(periode) string
+(j = _1925 _2025 _2124 _2125 _2225)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               35   ->   7           
+Number of variables                   5   ->   12          
+j variable (5 values)           periode   ->   (dropped)
+xij variables:
+                                 per100   ->   per100_1925 per100_2025 ... per100_2225
+                                    org   ->   org_1925 org_2025 ... org_2225
+-----------------------------------------------------------------------------
+
+. gsort -smelter per100_2125
+
+. format per100* org* %5.1f
+
+. 
+. display _newline "Belanja warga per tambahan Rp100"
+
+Belanja warga per tambahan Rp100
+
+. list kabupaten per100_2125 per100_1925 per100_2025 per100_2124 per100_2225, noobs sepby(smelter) abbreviate(12)
+
+  +-----------------------------------------------------------------------------------------+
+  |         kabupaten   per100_2125   per100_1925   per100_2025   per100_2124   per100_2225 |
+  |-----------------------------------------------------------------------------------------|
+  |  Halmahera Tengah           0.8           0.9           0.9           1.2           0.9 |
+  |          Morowali           3.3           2.6           2.7           3.0           5.2 |
+  | Halmahera Selatan           6.3           6.7           6.8           7.6           5.8 |
+  |    Morowali Utara           9.6           9.8          10.1          10.2           9.5 |
+  |            Konawe          17.8          17.1          17.7          18.0          18.4 |
+  |-----------------------------------------------------------------------------------------|
+  |    Parigi Moutong          56.5          56.4          55.1          55.9          60.9 |
+  |          Tolitoli          62.6          60.7          59.4          61.9          66.2 |
+  +-----------------------------------------------------------------------------------------+
+
+. display _newline "Belanja riil per orang, naik per tahun (%)"
+
+Belanja riil per orang, naik per tahun (%)
+
+. list kabupaten org_2125 org_2025 org_2124 org_2225, noobs sepby(smelter) abbreviate(12)
+
+  +---------------------------------------------------------------+
+  |         kabupaten   org_2125   org_2025   org_2124   org_2225 |
+  |---------------------------------------------------------------|
+  |  Halmahera Tengah        2.2        2.8        1.9        1.2 |
+  |          Morowali        4.7        4.8        5.0        3.7 |
+  | Halmahera Selatan        2.7        2.7        1.9        2.5 |
+  |    Morowali Utara        3.8        3.5        3.8        2.1 |
+  |            Konawe        3.4          .        3.1        4.3 |
+  |---------------------------------------------------------------|
+  |    Parigi Moutong        3.7        3.2        3.6        4.2 |
+  |          Tolitoli        3.9        3.3        3.7        4.2 |
+  +---------------------------------------------------------------+
+
+. 
+. * Pola utama: smelter selalu di bawah 20, pembanding selalu di atas 50
+. foreach t in 2125 1925 2025 2124 2225 {
+  2.     quietly count if (per100_`t' >= 20 & smelter == 1) | (per100_`t' <= 50 & smelter == 0)
+  3.     cek "Daerah yang menyimpang dari pola, periode `t'" `=r(N)' 0 0
+  4. }
+COCOK | Daerah yang menyimpang dari pola, periode 2125 | Stata =     0.000 | Python =     0.000
+COCOK | Daerah yang menyimpang dari pola, periode 1925 | Stata =     0.000 | Python =     0.000
+COCOK | Daerah yang menyimpang dari pola, periode 2025 | Stata =     0.000 | Python =     0.000
+COCOK | Daerah yang menyimpang dari pola, periode 2124 | Stata =     0.000 | Python =     0.000
+COCOK | Daerah yang menyimpang dari pola, periode 2225 | Stata =     0.000 | Python =     0.000
+
+. export delimited using "$o\03_uji_ketahanan.csv", replace
+(file output\Kajian_Nikel\03_uji_ketahanan.csv not found)
+file output\Kajian_Nikel\03_uji_ketahanan.csv saved
+
+. 
+. ***********************************************************************
+. * 4. ISI TIAP TAMBAHAN Rp100
+. ***********************************************************************
+. use "$o\komponen.dta", clear
+
+. sort kabupaten tahun
+
+. foreach v in krt investasi net_ekspor {
+  2.     by kabupaten: gen double r_`v' = 100*(`v'_adhb[2]-`v'_adhb[1])/(pdrb_adhb[2]-pdrb_adhb[1])
+  3. }
+
+. by kabupaten: keep if _n == 2
+(7 observations deleted)
+
+. gen double r_lainnya = 100 - r_krt - r_investasi - r_net_ekspor
+
+. gsort -smelter r_krt
+
+. format r_* %6.1f
+
+. list kabupaten smelter r_krt r_investasi r_net_ekspor r_lainnya, noobs sepby(smelter) abbreviate(14)
+
+  +---------------------------------------------------------------------------------+
+  |         kabupaten      smelter   r_krt   r_investasi   r_net_ekspor   r_lainnya |
+  |---------------------------------------------------------------------------------|
+  |  Halmahera Tengah      Smelter     0.8          47.9           50.1         1.1 |
+  |          Morowali      Smelter     3.3          41.0           55.0         0.7 |
+  | Halmahera Selatan      Smelter     6.3          26.7           67.3        -0.3 |
+  |    Morowali Utara      Smelter     9.6          34.5           55.1         0.9 |
+  |            Konawe      Smelter    17.8           6.6           69.1         6.4 |
+  |---------------------------------------------------------------------------------|
+  |    Parigi Moutong   Pembanding    56.5          34.1           -6.4        15.7 |
+  |          Tolitoli   Pembanding    62.6          28.4            0.8         8.2 |
+  +---------------------------------------------------------------------------------+
+
+. ceknilai r_net_ekspor "Halmahera Tengah" 50.106
+COCOK | r_net_ekspor, Halmahera Tengah | Stata =    50.106 | Python =    50.106
+
+. ceknilai r_net_ekspor "Konawe"           69.109
+COCOK | r_net_ekspor, Konawe | Stata =    69.109 | Python =    69.109
+
+. export delimited kabupaten smelter r_krt r_investasi r_net_ekspor r_lainnya using "$o\04_isi_rp100.csv", replace
+(file output\Kajian_Nikel\04_isi_rp100.csv not found)
+file output\Kajian_Nikel\04_isi_rp100.csv saved
+
+. graph hbar (asis) r_krt r_investasi r_net_ekspor r_lainnya, over(kabupaten, sort(1) descending) stack ///
+>     bar(1, color("194 65 12")) bar(2, color("143 163 184")) bar(3, color("36 66 95")) bar(4, color("221 225 230")) ///
+>     legend(order(1 "Belanja warga" 2 "Investasi" 3 "Ekspor neto" 4 "Lainnya") rows(1) position(6)) ///
+>     ytitle("Isi tiap tambahan Rp100 ekonomi, 2021-2025") graphregion(color(white))
+
+. graph export "$o\04_isi_rp100.png", replace width(1800)
+(file output\Kajian_Nikel\04_isi_rp100.png not found)
+file output\Kajian_Nikel\04_isi_rp100.png saved as PNG format
+
+. 
+. ***********************************************************************
+. * 5. UJI SILANG DENGAN SURVEI BPS
+. ***********************************************************************
+. use "$o\survei.dta", clear
+
+. * Tahun 2026 hanya ada di survei, jadi 7 baris memang tidak punya pasangan
+. merge 1:1 kabupaten tahun using "$o\panel_nikel.dta", keepusing(belanja_org)
+(label kel already defined)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             7
+        from master                         7  (_merge==1)
+        from using                          0  (_merge==2)
+
+    Matched                                49  (_merge==3)
+    -----------------------------------------
+
+. drop _merge
+
+. keep if inlist(tahun, 2021, 2025)
+(42 observations deleted)
+
+. sort kabupaten tahun
+
+. by kabupaten: gen double pdrb_per_tahun   = 100*((belanja_org[2]/belanja_org[1])^(1/4) - 1)
+
+. by kabupaten: gen double survei_per_tahun = 100*((pengeluaran_ribu[2]/pengeluaran_ribu[1])^(1/4) - 1)
+
+. by kabupaten: keep if _n == 2
+(7 observations deleted)
+
+. gsort -smelter kabupaten
+
+. format pdrb_per_tahun survei_per_tahun %5.2f
+
+. list kabupaten smelter pdrb_per_tahun survei_per_tahun, noobs sepby(smelter) abbreviate(18)
+
+  +--------------------------------------------------------------------+
+  |         kabupaten      smelter   pdrb_per_tahun   survei_per_tahun |
+  |--------------------------------------------------------------------|
+  | Halmahera Selatan      Smelter             2.67               4.49 |
+  |  Halmahera Tengah      Smelter             2.17               4.12 |
+  |            Konawe      Smelter             3.37               3.75 |
+  |          Morowali      Smelter             4.72               3.24 |
+  |    Morowali Utara      Smelter             3.75               3.64 |
+  |--------------------------------------------------------------------|
+  |    Parigi Moutong   Pembanding             3.65               3.71 |
+  |          Tolitoli   Pembanding             3.88               3.99 |
+  +--------------------------------------------------------------------+
+
+. export delimited kabupaten smelter pdrb_per_tahun survei_per_tahun using "$o\05_uji_survei.csv", replace
+(file output\Kajian_Nikel\05_uji_survei.csv not found)
+file output\Kajian_Nikel\05_uji_survei.csv saved
+
+. 
+. quietly summarize pdrb_per_tahun if smelter == 1
+
+. cek "Belanja per orang menurut PDRB, smelter" `=r(mean)' 3.338 0.01
+COCOK | Belanja per orang menurut PDRB, smelter | Stata =     3.338 | Python =     3.338
+
+. quietly summarize pdrb_per_tahun if smelter == 0
+
+. cek "Belanja per orang menurut PDRB, pembanding" `=r(mean)' 3.765 0.01
+COCOK | Belanja per orang menurut PDRB, pembanding | Stata =     3.765 | Python =     3.765
+
+. quietly summarize survei_per_tahun if smelter == 1
+
+. cek "Belanja per orang menurut survei, smelter" `=r(mean)' 3.849 0.01
+COCOK | Belanja per orang menurut survei, smelter | Stata =     3.849 | Python =     3.849
+
+. quietly summarize survei_per_tahun if smelter == 0
+
+. cek "Belanja per orang menurut survei, pembanding" `=r(mean)' 3.854 0.01
+COCOK | Belanja per orang menurut survei, pembanding | Stata =     3.854 | Python =     3.854
+
+. 
+. * Survei dengan tahun awal dan akhir lain
+. foreach p in "2019 2025" "2022 2025" "2021 2026" {
+  2.     local awal  : word 1 of `p'
+  3.     local akhir : word 2 of `p'
+  4.     use "$o\survei.dta", clear
+  5.     keep if inlist(tahun, `awal', `akhir')
+  6.     sort kabupaten tahun
+  7.     by kabupaten: gen double naik = 100*((pengeluaran_ribu[2]/pengeluaran_ribu[1])^(1/(`akhir'-`awal')) - 1)
+  8.     by kabupaten: keep if _n == 2
+  9.     display _newline "Survei BPS, `awal'-`akhir': kenaikan per tahun (%)"
+ 10.     tabstat naik, by(smelter) statistics(mean min max) format(%5.2f) nototal
+ 11. }
+(42 observations deleted)
+(7 observations deleted)
+
+Survei BPS, 2019-2025: kenaikan per tahun (%)
+
+Summary for variables: naik
+Group variable: smelter 
+
+   smelter |      Mean       Min       Max
+-----------+------------------------------
+Pembanding |      2.15      2.11      2.20
+   Smelter |      2.18      1.77      2.60
+------------------------------------------
+(42 observations deleted)
+(7 observations deleted)
+
+Survei BPS, 2022-2025: kenaikan per tahun (%)
+
+Summary for variables: naik
+Group variable: smelter 
+
+   smelter |      Mean       Min       Max
+-----------+------------------------------
+Pembanding |      3.96      3.61      4.30
+   Smelter |      3.93      3.52      4.46
+------------------------------------------
+(42 observations deleted)
+(7 observations deleted)
+
+Survei BPS, 2021-2026: kenaikan per tahun (%)
+
+Summary for variables: naik
+Group variable: smelter 
+
+   smelter |      Mean       Min       Max
+-----------+------------------------------
+Pembanding |      4.19      4.02      4.36
+   Smelter |      3.88      3.64      4.11
+------------------------------------------
+
+. 
+. ***********************************************************************
+. * 6. KAS DAERAH DAN DANA BAGI HASIL MINERBA
+. ***********************************************************************
+. use "$o\kas_daerah.dta", clear
+
+. merge 1:1 kabupaten tahun using "$o\panel_nikel.dta", keepusing(pdrb_adhb) keep(match) nogenerate
+(label kel already defined)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                37  
+    -----------------------------------------
+
+. gen double porsi_transfer = 100*tkdd/pendapatan
+(1 missing value generated)
+
+. gen double kas_per_pdrb   = 100*pendapatan/pdrb_adhb
+(1 missing value generated)
+
+. keep if inlist(tahun, 2021, 2025)
+(23 observations deleted)
+
+. sort kabupaten tahun
+
+. by kabupaten: gen double kas_naik = 100*(pendapatan[2]/pendapatan[1] - 1)
+
+. replace kas_naik = . if tahun == 2021
+(7 real changes made, 7 to missing)
+
+. gsort -smelter kabupaten tahun
+
+. format porsi_transfer kas_per_pdrb kas_naik %6.1f
+
+. list kabupaten tahun pendapatan porsi_transfer kas_per_pdrb kas_naik, noobs sepby(kabupaten) abbreviate(16)
+
+  +-----------------------------------------------------------------------------------+
+  |         kabupaten   tahun   pendapatan   porsi_transfer   kas_per_pdrb   kas_naik |
+  |-----------------------------------------------------------------------------------|
+  | Halmahera Selatan    2021      1579.96             89.6           14.5          . |
+  | Halmahera Selatan    2025      2041.44             83.8            6.6       29.2 |
+  |-----------------------------------------------------------------------------------|
+  |  Halmahera Tengah    2021       959.15             88.6            9.9          . |
+  |  Halmahera Tengah    2025      2090.53             77.9            3.8      118.0 |
+  |-----------------------------------------------------------------------------------|
+  |            Konawe    2021      1418.86             86.6           12.3          . |
+  |            Konawe    2025      1875.91             75.7            7.8       32.2 |
+  |-----------------------------------------------------------------------------------|
+  |          Morowali    2021      1533.67             73.6            1.6          . |
+  |          Morowali    2025      2762.35             53.2            1.5       80.1 |
+  |-----------------------------------------------------------------------------------|
+  |    Morowali Utara    2021      1085.56             86.3            8.3          . |
+  |    Morowali Utara    2025      1449.47             85.7            3.8       33.5 |
+  |-----------------------------------------------------------------------------------|
+  |    Parigi Moutong    2021      1557.98             84.6            8.4          . |
+  |    Parigi Moutong    2025       1720.1             81.7            6.7       10.4 |
+  |-----------------------------------------------------------------------------------|
+  |          Tolitoli    2021      1146.37             81.7           12.9          . |
+  |          Tolitoli    2025       1129.1             81.1            9.5       -1.5 |
+  +-----------------------------------------------------------------------------------+
+
+. ceknilai kas_naik "Halmahera Tengah" 117.957
+COCOK | kas_naik, Halmahera Tengah | Stata =   117.957 | Python =   117.957
+
+. export delimited kabupaten smelter tahun pendapatan pad tkdd porsi_transfer kas_per_pdrb kas_naik using "$o\06_kas_daerah.csv", replace
+(file output\Kajian_Nikel\06_kas_daerah.csv not found)
+file output\Kajian_Nikel\06_kas_daerah.csv saved
+
+. 
+. use "$o\panel_nikel.dta", clear
+
+. keep if tahun == 2025
+(42 observations deleted)
+
+. keep kabupaten pdrb_adhb pendapatan_daerah
+
+. merge 1:1 kabupaten using "$o\dbh_minerba.dta", nogenerate
+(label kel already defined)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                 7  
+    -----------------------------------------
+
+. gen double dbh_2021 = iuran_2021 + royalti_2021
+
+. gen double dbh_2025 = iuran_2025 + royalti_2025
+
+. gen double kali      = dbh_2025/dbh_2021
+
+. gen double dbh_pdrb  = 100*dbh_2025/pdrb_adhb
+
+. gen double dbh_kas   = 100*dbh_2025/pendapatan_daerah
+
+. gsort -smelter -dbh_2025
+
+. format dbh_2021 dbh_2025 %8.1f
+
+. format kali dbh_kas %5.1f
+
+. format dbh_pdrb %5.2f
+
+. list kabupaten dbh_2021 dbh_2025 kali dbh_pdrb dbh_kas, noobs sepby(smelter)
+
+  +---------------------------------------------------------------------+
+  |         kabupaten   dbh_2021   dbh_2025   kali   dbh_pdrb   dbh_kas |
+  |---------------------------------------------------------------------|
+  |  Halmahera Tengah      126.2      680.1    5.4       1.24      32.5 |
+  | Halmahera Selatan      114.5      412.9    3.6       1.34      20.2 |
+  |          Morowali      239.0      355.8    1.5       0.19      12.9 |
+  |    Morowali Utara       56.4      260.7    4.6       0.69      18.0 |
+  |            Konawe       49.8      228.8    4.6       0.95      12.2 |
+  |---------------------------------------------------------------------|
+  |    Parigi Moutong       24.2       28.0    1.2       0.11       1.6 |
+  |          Tolitoli       23.9       25.0    1.0       0.21       2.2 |
+  +---------------------------------------------------------------------+
+
+. ceknilai kali "Halmahera Tengah" 5.390
+COCOK | kali, Halmahera Tengah | Stata =     5.390 | Python =     5.390
+
+. export delimited kabupaten smelter dbh_2021 dbh_2025 kali dbh_pdrb dbh_kas using "$o\06_dbh_minerba.csv", replace
+(file output\Kajian_Nikel\06_dbh_minerba.csv not found)
+file output\Kajian_Nikel\06_dbh_minerba.csv saved
+
+. 
+. ***********************************************************************
+. * 7. PNEUMONIA BALITA
+. ***********************************************************************
+. * Pada 2024-2025 hanya Palu dan Morowali yang memasukkan laporan RS dan klinik swasta,
+. * jadi kenaikan Morowali tidak boleh langsung dibaca sebagai dampak smelter.
+. use "$o\pneumonia.dta", clear
+
+. gen double per1000        = 1000*kasus/balita
+
+. gen double per1000_ringan = 1000*(kasus - kasus_berat)/balita
+
+. label variable per1000        "Kasus per 1.000 balita"
+
+. label variable per1000_ringan "Tanpa kasus berat, per 1.000 balita"
+
+. format per1000 per1000_ringan %5.1f
+
+. encode kabupaten, gen(kab)
+
+. tabulate kab tahun, summarize(per1000) means
+
+                      Means of Kasus per 1.000 balita
+
+           |                       tahun
+       kab |      2019       2020       2021       2022       2023 |     Total
+-----------+-------------------------------------------------------+----------
+  Morowali |       8.4       13.7       35.2       30.3       40.3 |      35.2
+ Morowali  |       2.8        4.7        3.3        6.0       40.5 |      12.0
+ Parigi Mo |      26.7       16.9       15.1       12.5       18.4 |      17.7
+  Tolitoli |      25.2       29.3       33.8       29.7       20.8 |      27.2
+-----------+-------------------------------------------------------+----------
+     Total |      15.8       16.2       21.8       19.6       30.0 |      23.0
+
+           |        tahun
+       kab |      2024       2025 |     Total
+-----------+----------------------+----------
+  Morowali |      64.1       54.0 |      35.2
+ Morowali  |      16.9        9.5 |      12.0
+ Parigi Mo |      17.3       17.0 |      17.7
+  Tolitoli |      21.0       30.5 |      27.2
+-----------+----------------------+----------
+     Total |      29.8       27.7 |      23.0
+
+. tabulate kab tahun, summarize(per1000_ringan) means
+
+               Means of Tanpa kasus berat, per 1.000 balita
+
+           |                       tahun
+       kab |      2019       2020       2021       2022       2023 |     Total
+-----------+-------------------------------------------------------+----------
+  Morowali |       8.1       13.5       34.1       30.0       24.8 |      28.2
+ Morowali  |       2.3        4.7        3.3        5.7       40.4 |      11.7
+ Parigi Mo |      26.1       16.8       14.7       12.2       17.5 |      17.2
+  Tolitoli |      25.1       28.9       33.7       29.7       20.7 |      27.0
+-----------+-------------------------------------------------------+----------
+     Total |      15.4       16.0       21.4       19.4       25.8 |      21.0
+
+           |        tahun
+       kab |      2024       2025 |     Total
+-----------+----------------------+----------
+  Morowali |      54.4       32.1 |      28.2
+ Morowali  |      16.4        9.3 |      11.7
+ Parigi Mo |      16.7       16.5 |      17.2
+  Tolitoli |      20.7       30.0 |      27.0
+-----------+----------------------+----------
+     Total |      27.1       22.0 |      21.0
+
+. tabulate kab tahun, summarize(kasus_berat) means
+
+                           Means of kasus_berat
+
+           |                       tahun
+       kab |      2019       2020       2021       2022       2023 |     Total
+-----------+-------------------------------------------------------+----------
+  Morowali |         4          3         10          4        261 | 128.85714
+ Morowali  |         7          0          0          4          1 | 2.8571429
+ Parigi Mo |        30          7         16         15         34 | 21.714286
+  Tolitoli |         3          9          2          0          1 | 4.7142857
+-----------+-------------------------------------------------------+----------
+     Total |        11       4.75          7       5.75      74.25 | 39.535714
+
+           |        tahun
+       kab |      2024       2025 |     Total
+-----------+----------------------+----------
+  Morowali |       154        466 | 128.85714
+ Morowali  |         6          2 | 2.8571429
+ Parigi Mo |        29         21 | 21.714286
+  Tolitoli |         8         10 | 4.7142857
+-----------+----------------------+----------
+     Total |     49.25     124.75 | 39.535714
+
+. sort kabupaten tahun
+
+. by kabupaten: gen double kasus_kali = kasus[_N]/kasus[1]
+
+. list kabupaten kasus_kali if tahun == 2025, noobs
+
+  +----------------------------+
+  |      kabupaten   kasus_k~i |
+  |----------------------------|
+  |       Morowali   10.952381 |
+  | Morowali Utara   2.7297297 |
+  | Parigi Moutong   .52080238 |
+  |       Tolitoli   1.0445969 |
+  +----------------------------+
+
+. ceknilai kasus_kali "Morowali" 10.952
+COCOK | kasus_kali, Morowali | Stata =    10.952 | Python =    10.952
+
+. quietly summarize per1000 if kabupaten == "Morowali" & tahun == 2019
+
+. cek "Kasus per 1.000 balita, Morowali 2019" `=r(mean)' 8.42 0.01
+COCOK | Kasus per 1.000 balita, Morowali 2019 | Stata =     8.423 | Python =     8.420
+
+. quietly summarize per1000 if kabupaten == "Morowali" & tahun == 2025
+
+. cek "Kasus per 1.000 balita, Morowali 2025" `=r(mean)' 54.01 0.01
+COCOK | Kasus per 1.000 balita, Morowali 2025 | Stata =    54.011 | Python =    54.010
+
+. export delimited kabupaten smelter tahun balita kasus kasus_berat per1000 per1000_ringan using "$o\07_pneumonia.csv", replace
+(file output\Kajian_Nikel\07_pneumonia.csv not found)
+file output\Kajian_Nikel\07_pneumonia.csv saved
+
+. 
+. twoway (connected per1000 tahun if kabupaten=="Morowali",       color("194 65 12")   lwidth(thick)) ///
+>        (connected per1000 tahun if kabupaten=="Morowali Utara", color("227 154 107")) ///
+>        (connected per1000 tahun if kabupaten=="Tolitoli",       color("36 66 95")) ///
+>        (connected per1000 tahun if kabupaten=="Parigi Moutong", color("143 163 184")), ///
+>        ytitle("Kasus per 1.000 balita") xtitle("") xlabel(2019(1)2025) ylabel(0(20)80, angle(0)) ///
+>        legend(order(1 "Morowali" 2 "Morowali Utara" 3 "Tolitoli" 4 "Parigi Moutong") rows(1) position(6)) ///
+>        graphregion(color(white))
+
+. graph export "$o\07_pneumonia.png", replace width(1800)
+(file output\Kajian_Nikel\07_pneumonia.png not found)
+file output\Kajian_Nikel\07_pneumonia.png saved as PNG format
+
+. 
+. display as result "SELESAI: Kajian Nikel"
+SELESAI: Kajian Nikel
+
+. log close
+      name:  <unnamed>
+       log:  log file\Kajian_Nikel_Azka Azfalah Nauval.log
+  log type:  text
+ closed on:  31 Dec 2026, 15:45:30
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------

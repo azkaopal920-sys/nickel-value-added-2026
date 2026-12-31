@@ -1,0 +1,51 @@
+DAFTAR SUMBER (sama dengan halaman 19, ditambah tautan lengkap)
+
+DATA
+1. BPS kabupaten, PDRB Kabupaten Menurut Pengeluaran. Edisi per baris ada di kolom sumber_pdrb.
+   Edisi yang PDF-nya disimpan penulis (tidak diunggah ke sini):
+      Halmahera Tengah 2016-2020, 2019-2023, 2020-2024, 2021-2025 | Halmahera Selatan 2017-2021, 2021-2025
+      Morowali 2018-2022, 2021-2025 | Tolitoli 2018-2022, 2020-2024 | Parigi Moutong 2018-2022, 2020-2024
+   Edisi yang angkanya dibaca langsung dari situs BPS kabupaten:
+      Morowali Utara 2019-2023 dan 2021-2025 | Konawe 2017-2021 dan 2021-2025
+      Halmahera Selatan 2018-2022 | Tolitoli 2021-2025 | Parigi Moutong 2021-2025
+2. BPS, [Metode Baru] Pengeluaran per Kapita Disesuaikan, 2019-2026
+   https://www.bps.go.id/id/statistics-table/2/NDE2IzI=/-metode-baru--pengeluaran-per-kapita-disesuaikan.html
+3. DJPK Kementerian Keuangan, Postur APBD dan TKDD, 2021-2025
+   https://djpk.kemenkeu.go.id/portal/data/apbd     (tautan per baris: 02_data_olah/kas_daerah.csv)
+4. Dinas Kesehatan Provinsi Sulawesi Tengah, Profil Kesehatan 2019-2025
+   Di folder ini hanya halaman tabel pneumonianya. PDF utuhnya ada di situs Dinas Kesehatan.
+5. BPS dan OCHA melalui geoBoundaries, batas kabupaten 2020, CC BY 3.0 IGO
+   https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/
+
+LAPORAN DAN PERATURAN
+6.  Acres Research (September 2026). Monthly Market Outlook. (tanpa tautan)
+7.  Eramet (11 Februari 2026). Volume produksi dan penjualan awal PT Weda Bay Nickel.
+    https://www.eramet.com/wp-content/uploads/2026/02/2026-02-11-Eramet-PR-RKAB-EN.pdf
+8.  IEEFA (24 Oktober 2024). Ekspansi Hilirisasi Nikel Naikkan Emisi Karbon Indonesia.
+    https://ieefa.org/sites/default/files/2024-10/IEEFA_Ekspansi%20Hilirisasi%20Nikel%20Naikkan%20Emisi%20Karbon%20Indonesia%20Hingga%2038%2C5%20Juta%20Ton%20CO2.pdf
+9.  Kemenko Perekonomian (10 Februari 2023). Pengembangan industri hilirisasi nikel.
+    https://ekon.go.id/publikasi/detail/4915/tingkatkan-daya-saing-nasional-dan-ciptakan-multiplier-effect-pengembangan-industri-hilirisasi-nikel-terus-didorong-pemerintah
+10. Kemenko Perekonomian (9 Oktober 2026). Pemantauan kebijakan hilirisasi di Halmahera Tengah.
+    https://www.ekon.go.id/publikasi/detail/7139/pemerintah-terus-memantau-kebijakan-hilirisasi-untuk-mendorong-pertumbuhan-ekonomi-dan-kebermanfaatannya-bagi-masyarakat-luas
+11. Project Blue (2026). Weda Bay Nickel Receives Sharply Reduced 2026 Quota.
+    https://www.projectblue.com/blue/news-analysis/1422/weda-bay-nickel-receives-sharply-reduced-2026-quota
+12. PT IMIP (2 September 2026). IMIP Serap 98.266 Tenaga Kerja.
+    https://imip.co.id/imip-serap-98-266-tenaga-kerja-pengangguran-di-morowali-menurun/
+13. Sekretariat Kabinet (27 Desember 2021). Peninjauan pabrik nikel di Konawe.
+    https://setkab.go.id/?p=235597
+14. Undang-Undang Nomor 1 Tahun 2022 tentang HKPD, Pasal 116.
+    https://pasal.id/peraturan/uu/uu-no-1-tahun-2022/pasal-116
+
+BERITA
+15. Bisnis Indonesia (5 Agustus 2026). Alarm Hilirisasi Nikel dari PHK Massal PT GNI.
+    https://ekonomi.bisnis.com/read/20260805/44/1993732/alarm-hilirisasi-nikel-dari-phk-massal-pt-gni
+16. Gebrak.id (4 Agustus 2026). PHK massal dan penutupan 20 tungku PT GNI.
+    https://www.gebrak.id/?p=33951
+17. Katadata (11 September 2026). Weda Bay Nickel Kembali Beroperasi Usai Berhenti 4 Bulan.
+    https://katadata.co.id/berita/energi/6aa37c4de7776/weda-bay-nickel-kembali-beroperasi-usai-berhenti-4-bulan
+18. Kompas (7 Mei 2026). Pandangan INDEF tentang manfaat hilirisasi nikel.
+    https://lestari.kompas.com/read/2026/05/07/084200886/hilirisasi-nikel-disebut-belum-dorong-penguatan-sdm-dan-industri-lokal
+19. Kompas (3 Juli 2026). Hilirisasi Nikel Dinilai Pangkas Jejak Karbon.
+    https://lestari.kompas.com/read/2026/07/03/110700486/hilirisasi-nikel-dinilai-pangkas-jejak-karbon-tetapi-manfaatnya-belum-masuk
+20. Warta Ekonomi (22 Juni 2026). Kajian INDEF GTI dan data UMKM CORE Indonesia.
+    https://wartaekonomi.co.id/read618199/indef-ungkap-lapangan-kerja-di-daerah-hilirisasi-turun-09-meski-upah-naik

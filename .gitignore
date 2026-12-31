@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+01_data_mentah/pdrb_bps/*.pdf
+05_hasil/stata/
