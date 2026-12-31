@@ -2,7 +2,7 @@
 
 *Value Added Nikel untuk Siapa?* December 2026, in Indonesian.
 Azka Azfalah Nauval, Economics and Development Studies, Universitas Padjadjaran.
-[Read the study (PDF)](08_tulisan/Kajian%20Value%20Added%20Nikel%20untuk%20Siapa.pdf)
+[Read the study (PDF)](08_tulisan/Kajian%20Value%20Added%20Nikel%20untuk%20Siapa.pdf) | [LinkedIn post](https://lnkd.in/p/gpRs7gEE)
 
 **Question.** For every extra Rp100 of output in Indonesia's nickel smelter regencies, how much became household spending?
 
